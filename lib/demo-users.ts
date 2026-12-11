@@ -1,7 +1,8 @@
 /**
  * Usuarios de demostración para el panel "Demo" del login.
  * Solo se usan cuando NEXT_PUBLIC_DEMO_MODE === "true".
- * Los usuarios los crea el seed del backend (una cuenta por rol).
+ * Los usuarios los crea el seed del backend (una cuenta por rol, más `demo`,
+ * que tiene el rol DEMO con todos los permisos).
  */
 
 export interface DemoUser {
@@ -12,6 +13,12 @@ export interface DemoUser {
 }
 
 export const DEMO_PASSWORD = "EnigCode123"
+
+/** Usuario con el rol DEMO: ve y puede usar todas las pantallas */
+export const FULL_ACCESS_DEMO_USER: DemoUser = {
+  role: "Demo (todos los permisos)",
+  username: "demo",
+}
 
 /** Roles con botón de un clic */
 export const FEATURED_DEMO_USERS: DemoUser[] = [

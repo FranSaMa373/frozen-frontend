@@ -12,10 +12,10 @@ export type Role =
  | "SUPERVISOR_DE_CALIDAD"
  | "SUPERVISOR_DE_PRODUCCION"
  | "SUPERVISOR_DE_ALMACEN"
- | "OPERARIO_DE_PLANTA"
  | "OPERARIO_DE_ALMACEN"
  | "OPERARIO_DE_CALIDAD"
- | "OPERARIO_DE_PRODUCCION" 
+ | "OPERARIO_DE_PRODUCCION"
+ | "DEMO"
 
 export interface UserCreateRequest {
   username: string

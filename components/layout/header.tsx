@@ -8,6 +8,7 @@ import { MobileMenu } from "./mobile-menu"
 import { NotificationsPanel } from "./notifications-panel"
 import Link from "next/link"
 import { useAuth } from "@/contexts/auth-context"
+import { hasRole } from "@/lib/auth/roles"
 import { useNotifications } from "@/hooks/use-notifications"
 import { useRouter } from "next/navigation"
 import { handleError } from "@/lib/error-handler"
@@ -241,7 +242,7 @@ export function Header({ title, subtitle, actionButton, backButton }: HeaderProp
                   </Link>
 
                   {/* Gestión de Usuarios - Solo para ADMIN */}
-                  {user?.roles?.includes('ADMIN') && (
+                  {hasRole(user, 'ADMIN') && (
                     <Link
                       href="/usuarios"
                       className="flex items-center gap-3 px-4 py-3 hover:bg-surface-secondary transition-colors border-b border-stroke"

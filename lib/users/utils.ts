@@ -5,6 +5,7 @@
 
 import type { UserResponse, UserDetail, Role } from '@/types'
 import { CheckCircle2, XCircle, Shield, User, Users, Briefcase } from 'lucide-react'
+import { hasRole as hasRoleOrDemo } from '@/lib/auth/roles'
 
 /**
  * Obtiene el texto de estado activo/inactivo
@@ -52,10 +53,10 @@ export function getRoleIcon(role: Role) {
     SUPERVISOR_DE_CALIDAD: Users,
     SUPERVISOR_DE_PRODUCCION: Users,
     SUPERVISOR_DE_ALMACEN: Users,
-    OPERARIO_DE_PLANTA: User,
     OPERARIO_DE_ALMACEN: User,
     OPERARIO_DE_CALIDAD: User,
     OPERARIO_DE_PRODUCCION: User,
+    DEMO: Shield,
   }
   
   return iconMap[role] || User
@@ -95,10 +96,10 @@ export function getRoleBadgeConfig(role: Role) {
     SUPERVISOR_DE_CALIDAD: { variant: 'default', className: 'bg-green-500 hover:bg-green-600' },
     SUPERVISOR_DE_PRODUCCION: { variant: 'default', className: 'bg-orange-500 hover:bg-orange-600' },
     SUPERVISOR_DE_ALMACEN: { variant: 'default', className: 'bg-yellow-500 hover:bg-yellow-600' },
-    OPERARIO_DE_PLANTA: { variant: 'secondary', className: 'bg-gray-500 hover:bg-gray-600' },
     OPERARIO_DE_ALMACEN: { variant: 'secondary', className: 'bg-gray-600 hover:bg-gray-700' },
     OPERARIO_DE_CALIDAD: { variant: 'secondary', className: 'bg-gray-400 hover:bg-gray-500' },
     OPERARIO_DE_PRODUCCION: { variant: 'secondary', className: 'bg-gray-500 hover:bg-gray-600' },
+    DEMO: { variant: 'default', className: 'bg-pink-500 hover:bg-pink-600' },
   }
   
   return configMap[role] || { variant: 'secondary' as const, className: '' }
@@ -344,7 +345,7 @@ export function getUserSummary(user: UserResponse | UserDetail): string {
  * 
  * @param {UserResponse | UserDetail} user - Usuario
  * @param {Role} role - Rol a verificar
- * @returns {boolean} true si el usuario tiene el rol
+ * @returns {boolean} true si el usuario tiene el rol (o el rol DEMO, que los incluye a todos)
  * 
  * @example
  * if (hasRole(user, 'ADMIN')) {
@@ -352,7 +353,7 @@ export function getUserSummary(user: UserResponse | UserDetail): string {
  * }
  */
 export function hasRole(user: UserResponse | UserDetail, role: Role): boolean {
-  return user.roles.includes(role)
+  return hasRoleOrDemo(user, role)
 }
 
 /**
@@ -368,7 +369,7 @@ export function hasRole(user: UserResponse | UserDetail, role: Role): boolean {
  * }
  */
 export function hasAnyRole(user: UserResponse | UserDetail, roles: Role[]): boolean {
-  return roles.some(role => user.roles.includes(role))
+  return roles.some(role => hasRoleOrDemo(user, role))
 }
 
 /**
@@ -384,5 +385,5 @@ export function hasAnyRole(user: UserResponse | UserDetail, roles: Role[]): bool
  * }
  */
 export function hasAllRoles(user: UserResponse | UserDetail, roles: Role[]): boolean {
-  return roles.every(role => user.roles.includes(role))
+  return roles.every(role => hasRoleOrDemo(user, role))
 }

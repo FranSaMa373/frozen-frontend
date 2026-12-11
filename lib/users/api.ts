@@ -220,7 +220,8 @@ export function getRoles(): Array<{ value: Role; label: string }> {
     { value: 'SUPERVISOR_DE_ALMACEN', label: 'Supervisor de Almacén' },
     { value: 'OPERARIO_DE_ALMACEN', label: 'Operario de Almacén' },
     { value: 'OPERARIO_DE_CALIDAD', label: 'Operario de Calidad' },
-    { value: 'OPERARIO_DE_PRODUCCION', label: 'Operario de Producción' }
+    { value: 'OPERARIO_DE_PRODUCCION', label: 'Operario de Producción' },
+    { value: 'DEMO', label: 'Demo (todos los permisos)' }
   ]
 }
 

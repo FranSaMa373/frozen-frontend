@@ -14,6 +14,7 @@ import { useAuth } from "@/contexts/auth-context"
 import {
   DEMO_PASSWORD,
   FEATURED_DEMO_USERS,
+  FULL_ACCESS_DEMO_USER,
   OTHER_DEMO_USERS,
 } from "@/lib/demo-users"
 
@@ -99,7 +100,8 @@ export function DemoLoginPanel() {
           Demo
         </h2>
         <p className="text-sm text-primary-600">
-          Probá el sistema con un usuario de ejemplo. Cada rol ve distintas pantallas.
+          Con el usuario Demo ves todo el sistema. Si querés ver cómo lo usa cada
+          puesto, entrá con alguno de los otros roles: cada uno ve distintas pantallas.
         </p>
         <p className="text-xs text-primary-500">
           Contraseña de todos los usuarios:{" "}
@@ -117,6 +119,26 @@ export function DemoLoginPanel() {
           {serverStatus === "waking" && "Despertando el servidor…"}
         </p>
       </div>
+
+      <Button
+        type="button"
+        className="w-full h-12 text-base font-semibold"
+        disabled={busy}
+        aria-busy={pendingUser === FULL_ACCESS_DEMO_USER.username}
+        onClick={() => loginAs(FULL_ACCESS_DEMO_USER.username)}
+      >
+        {pendingUser === FULL_ACCESS_DEMO_USER.username ? (
+          <span className="flex items-center gap-2">
+            <span
+              className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin"
+              aria-hidden="true"
+            />
+            <span>Iniciando sesión...</span>
+          </span>
+        ) : (
+          `Entrar como ${FULL_ACCESS_DEMO_USER.role}`
+        )}
+      </Button>
 
       <div className="space-y-3">
         {FEATURED_DEMO_USERS.map((user) => (

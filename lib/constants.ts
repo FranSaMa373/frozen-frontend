@@ -1213,9 +1213,15 @@ export const PACKAGING_QUANTITY_FORMAT = {
  */
 export const USER_ROLE_LABELS: Record<string, string> = {
   ADMIN: 'Administrador',
-  PRODUCTION_MANAGER: 'Gerente de Producción',
-  WAREHOUSE_OPERATOR: 'Operador de Almacén',
-  VIEWER: 'Visualizador',
+  GERENTE_GENERAL: 'Gerente General',
+  GERENTE_DE_PLANTA: 'Gerente de Planta',
+  SUPERVISOR_DE_CALIDAD: 'Supervisor de Calidad',
+  SUPERVISOR_DE_PRODUCCION: 'Supervisor de Producción',
+  SUPERVISOR_DE_ALMACEN: 'Supervisor de Almacén',
+  OPERARIO_DE_ALMACEN: 'Operario de Almacén',
+  OPERARIO_DE_CALIDAD: 'Operario de Calidad',
+  OPERARIO_DE_PRODUCCION: 'Operario de Producción',
+  DEMO: 'Demo (todos los permisos)',
 }
 
 /**
@@ -1316,9 +1322,15 @@ export const USER_EMPTY_MESSAGES = {
 export const USER_ROLE_FILTER_OPTIONS = [
   { value: 'all', label: 'Todos los roles' },
   { value: 'ADMIN', label: 'Administrador' },
-  { value: 'PRODUCTION_MANAGER', label: 'Gerente de Producción' },
-  { value: 'WAREHOUSE_OPERATOR', label: 'Operador de Almacén' },
-  { value: 'VIEWER', label: 'Visualizador' },
+  { value: 'GERENTE_GENERAL', label: 'Gerente General' },
+  { value: 'GERENTE_DE_PLANTA', label: 'Gerente de Planta' },
+  { value: 'SUPERVISOR_DE_CALIDAD', label: 'Supervisor de Calidad' },
+  { value: 'SUPERVISOR_DE_PRODUCCION', label: 'Supervisor de Producción' },
+  { value: 'SUPERVISOR_DE_ALMACEN', label: 'Supervisor de Almacén' },
+  { value: 'OPERARIO_DE_ALMACEN', label: 'Operario de Almacén' },
+  { value: 'OPERARIO_DE_CALIDAD', label: 'Operario de Calidad' },
+  { value: 'OPERARIO_DE_PRODUCCION', label: 'Operario de Producción' },
+  { value: 'DEMO', label: 'Demo (todos los permisos)' },
 ]
 
 /**

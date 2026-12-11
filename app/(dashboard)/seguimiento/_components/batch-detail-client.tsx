@@ -15,6 +15,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import type { ProductionPhaseResponse, ProductionPhaseQualityResponse, ProductPhaseResponse, RecipeResponse } from "@/types"
 import { AlertTriangle, Clock, CheckCircle, Play, Settings, Ban, Loader2, RotateCcw } from "lucide-react"
 import { useAuth } from "@/contexts/auth-context"
+import { hasRole } from "@/lib/auth/roles"
 import { useToast } from "@/hooks/use-toast"
 
 interface BatchDetailClientProps {
@@ -85,9 +86,9 @@ export function BatchDetailClient({ batchId, productId, onBatchUpdate }: BatchDe
   })
   const [submittingUnderReview, setSubmittingUnderReview] = useState(false)
 
-  const isQualityOperator = Boolean(user?.roles?.includes("OPERARIO_DE_CALIDAD"))
-  const isQualitySupervisor = Boolean(user?.roles?.includes("SUPERVISOR_DE_CALIDAD"))
-  const isProductionSupervisor = Boolean(user?.roles?.includes("SUPERVISOR_DE_PRODUCCION"))
+  const isQualityOperator = hasRole(user, "OPERARIO_DE_CALIDAD")
+  const isQualitySupervisor = hasRole(user, "SUPERVISOR_DE_CALIDAD")
+  const isProductionSupervisor = hasRole(user, "SUPERVISOR_DE_PRODUCCION")
 
   const fetchData = useCallback(
     async (showSpinner = true) => {
