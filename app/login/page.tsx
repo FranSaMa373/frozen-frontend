@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label"
 import { Eye, EyeOff, Lock, User } from "lucide-react"
 import Image from "next/image"
 import { useAuth } from "@/contexts/auth-context" // Asegúrate de crear este contexto
+import { DemoLoginPanel } from "@/components/demo/demo-login-panel"
+import { isDemoMode } from "@/lib/demo-users"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -173,6 +175,9 @@ export default function LoginPage() {
             </Button>
           </form>
         </div>
+
+        {/* Panel de demo (solo con NEXT_PUBLIC_DEMO_MODE=true) */}
+        {isDemoMode && <DemoLoginPanel />}
       </div>
     </div>
   )
